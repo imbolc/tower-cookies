@@ -85,7 +85,7 @@ impl Cookies {
     ///
     /// This method collects [`Cookie`]s into a vector instead of iterating through them to
     /// minimize the mutex locking time.
-    pub fn list(&self) -> Vec<Cookie<'_>> {
+    pub fn list(&self) -> Vec<Cookie<'static>> {
         let mut inner = self.inner.lock();
         inner.jar().iter().cloned().collect()
     }
